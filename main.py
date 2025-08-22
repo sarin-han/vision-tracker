@@ -25,12 +25,18 @@ def click_AI_button():
     #입력창
     text_box = tk.Entry(input_frame)
     text_box.pack(side=tk.LEFT)
-    #전송 버튼
-    send_button = tk.Button(input_frame,text="전송")
-    send_button.pack(side=tk.LEFT)
+    text_box.bind("<Return>", lambda event: send_message())
+
     
     #전송 클릭 함수
+    def send_message():
+        user_input = text_box.get()
+        chat_area.insert(tk.END,f"나: {user_input}\n")
+        text_box.delete(0, tk.END)
 
+        #전송 버튼
+    send_button = tk.Button(input_frame,text="전송",command=send_message)
+    send_button.pack(side=tk.LEFT)
 
 
 
